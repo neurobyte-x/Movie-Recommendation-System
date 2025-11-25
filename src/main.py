@@ -11,7 +11,7 @@ sep_line = "-" * 50 # Graphicall seprator line in terminal
 
 def main(): 
     # Set the path to the SQLite database
-    db_path = "your/path/here/MovieDude.db" 
+    db_path = r"D:\ML_project\MovieDude\database\MovieDude.db" 
     user_id = login(db_path)
 
     # Features for controlling engine options

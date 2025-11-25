@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieDude - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🎬 MovieDude</h1>
+            <div class="nav-user">
+                <span>Welcome, <strong>{{ user_name }}</strong></span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="hero-section">
+                <h2>Discover Your Next Favorite Movie</h2>
+                <p>Choose how you'd like to find recommendations</p>
+            </div>
+            
+            <div class="recommendation-options">
+                <div class="option-card" id="interestsCard">
+                    <div class="option-icon">🎯</div>
+                    <h3>Based on Your Activities</h3>
+                    <p>Get personalized recommendations based on your viewing history and preferences</p>
+                    <button class="btn btn-primary" onclick="showInterestsForm()">Start Discovery</button>
+                </div>
+                
+                <div class="option-card" id="titleCard">
+                    <div class="option-icon">🔍</div>
+                    <h3>Similar to a Movie</h3>
+                    <p>Find movies similar to one you already love</p>
+                    <button class="btn btn-primary" onclick="showTitleForm()">Find Similar Movies</button>
+                </div>
+            </div>
+            
+            <!-- Interests Form -->
+            <div id="interestsForm" class="recommendation-form" style="display: none;">
+                <h3>Discover Movies Based on Your Activities</h3>
+                <p class="form-description">We'll analyze your viewing history to find the perfect recommendations</p>
+                
+                <div class="filter-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterWatchedInterests" checked>
+                        <span>Hide movies I've already watched</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterTopRankInterests" checked>
+                        <span>Show only highly-rated movies</span>
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="getRecommendationsByInterests(event)">
+                        <span>Get Recommendations</span>
+                        <div class="spinner" style="display: none;"></div>
+                    </button>
+                    <button class="btn btn-secondary" onclick="hideRecommendationForms()">Cancel</button>
+                </div>
+            </div>
+            
+            <!-- Title Form -->
+            <div id="titleForm" class="recommendation-form" style="display: none;">
+                <h3>Find Similar Movies by Title</h3>
+                <p class="form-description">Enter a movie title to find similar recommendations</p>
+                
+                <div class="form-group">
+                    <label for="movieTitle">Movie Title</label>
+                    <input type="text" id="movieTitle" placeholder="e.g., The Matrix" class="form-control">
+                </div>
+                
+                <div class="filter-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterWatchedTitle" checked>
+                        <span>Hide movies I've already watched</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterTopRankTitle" checked>
+                        <span>Show only highly-rated movies</span>
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="getRecommendationsByTitle(event)">
+                        <span>Find Similar Movies</span>
+                        <div class="spinner" style="display: none;"></div>
+                    </button>
+                    <button class="btn btn-secondary" onclick="hideRecommendationForms()">Cancel</button>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h3 id="resultsTitle">Recommended Movies</h3>
+                    <button class="btn btn-secondary btn-sm" onclick="hideResults()">New Search</button>
+                </div>
+                
+                <div id="userInterestsSection" style="display: none;" class="user-interests">
+                    <h4>Based on your interests:</h4>
+                    <div class="interests-tags">
+                        <div id="genresTags"></div>
+                        <div id="keywordsTags"></div>
+                    </div>
+                </div>
+                
+                <div id="movieResults" class="movie-grid"></div>
+            </div>
+            
+            <div id="errorSection" class="error-section" style="display: none;">
+                <p id="errorText"></p>
+                <button class="btn btn-primary" onclick="hideError()">Try Again</button>
+            </div>
+        </div>
+    </main>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
